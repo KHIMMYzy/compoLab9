@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import se331.lab.DTO.EventParticipantDTO;
 
 import java.util.List;
-
+//10
 @Data
     @Builder
     @NoArgsConstructor
