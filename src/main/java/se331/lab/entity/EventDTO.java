@@ -4,7 +4,11 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-    @Data
+import se331.lab.DTO.EventParticipantDTO;
+
+import java.util.List;
+
+@Data
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
@@ -18,5 +22,6 @@ import lombok.NoArgsConstructor;
         String time;
         Boolean petAllowed;
         EventOrganizerDTO organizer;
+        List<EventParticipantDTO> participants;
     }
 
