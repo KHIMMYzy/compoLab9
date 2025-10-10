@@ -15,8 +15,12 @@ public class Organizer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Exclude
     Long id;
+
     String name;
-    @OneToMany(mappedBy = "organizer")
+
+    @OneToMany(mappedBy = "organizer", cascade = CascadeType.ALL)
     @Builder.Default
-    List<Event> OwnEvents = new ArrayList<>();
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    List<Event> ownEvents = new ArrayList<>();
 }

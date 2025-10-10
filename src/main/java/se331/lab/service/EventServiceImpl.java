@@ -35,11 +35,17 @@ public class EventServiceImpl implements EventService {
     @Override
     @Transactional
     public Event save(Event event) {
-        Organizer organizer =
-                organizerDao.findById(event.getOrganizer().getId()).orElse(null);
+        // 1. ดึง Organizer จาก database
+        Organizer organizer = organizerDao.findById(event.getOrganizer().getId())
+                .orElseThrow(() -> new RuntimeException("Organizer not found with id: " + event.getOrganizer().getId()));
+
+        // 2. กำหนด Organizer ให้กับ Event
         event.setOrganizer(organizer);
+
+        // 3. ⭐ เพิ่ม Event เข้าไปใน ownEvents ของ Organizer
         organizer.getOwnEvents().add(event);
+
+        // 4. บันทึก Event (JPA จะจัดการ relationship ให้อัตโนมัติ)
         return eventDao.save(event);
     }
 }
-
