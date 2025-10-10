@@ -12,7 +12,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class OrganizerServiceImpl implements OrganizerService {
+public class OrganizerServiceImpl implements OrganizerService{
 
     final OrganizerDao organizerDao;
 
@@ -24,5 +24,9 @@ public class OrganizerServiceImpl implements OrganizerService {
     @Override
     public Page<Organizer> getOrganizer(Integer page, Integer pageSize) {
         return organizerDao.getOrganizer(PageRequest.of(page, pageSize));
+    }
+    @Override
+    public Organizer save(Organizer organizer) {
+        return organizerDao.save(organizer);
     }
 }
