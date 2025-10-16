@@ -1,6 +1,10 @@
 package se331.lab.dao;
 
 import jakarta.annotation.PostConstruct;
+import org.springframework.context.annotation.Profile;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import se331.lab.entity.Event;
 
@@ -8,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Repository
+@Profile("manual")
 public class EventDaoImpl implements EventDao {
     List<Event> eventList;
 
@@ -23,7 +28,7 @@ public class EventDaoImpl implements EventDao {
                 .date("January 28, 2022")
                 .time("12:00")
                 .petAllowed(true)
-                .organizer("Kat Laydee")
+                // .organizer("Kat Laydee")  // Commented out - organizer is now Organizer type, not String
                 .build());
         eventList.add(Event.builder()
                 .id(456L)
@@ -34,7 +39,7 @@ public class EventDaoImpl implements EventDao {
                 .date("March 14, 2022")
                 .time("10:00")
                 .petAllowed(true)
-                .organizer("Fern Pollin")
+                // .organizer("Fern Pollin")  // Commented out
                 .build());
         eventList.add(Event.builder()
                 .id(789L)
@@ -45,7 +50,7 @@ public class EventDaoImpl implements EventDao {
                 .date("July 22, 2022")
                 .time("11:00")
                 .petAllowed(false)
-                .organizer("Carey Wales")
+                // .organizer("Carey Wales")  // Commented out
                 .build());
         eventList.add(Event.builder()
                 .id(1001L)
@@ -56,7 +61,7 @@ public class EventDaoImpl implements EventDao {
                 .date("August 28, 2022")
                 .time("12:00")
                 .petAllowed(true)
-                .organizer("Dawg Dahd")
+                // .organizer("Dawg Dahd")  // Commented out
                 .build());
         eventList.add(Event.builder()
                 .id(1002L)
@@ -67,7 +72,7 @@ public class EventDaoImpl implements EventDao {
                 .date("September 14, 2022")
                 .time("3:00")
                 .petAllowed(true)
-                .organizer("Kahn Opiner")
+                // .organizer("Kahn Opiner")  // Commented out
                 .build());
         eventList.add(Event.builder()
                 .id(1003L)
@@ -78,7 +83,7 @@ public class EventDaoImpl implements EventDao {
                 .date("July 22, 2022")
                 .time("11:00")
                 .petAllowed(false)
-                .organizer("Brody Kill")
+                // .organizer("Brody Kill")  // Commented out
                 .build());
     }
 
@@ -88,15 +93,22 @@ public class EventDaoImpl implements EventDao {
     }
 
     @Override
-    public List<Event> getEvents(Integer pageSize, Integer page) {
+    public Page<Event> getEvents(Integer pageSize, Integer page) {
         pageSize = pageSize == null ? eventList.size() : pageSize;
         page = page == null ? 1 : page;
         int firstIndex = (page - 1) * pageSize;
-        return eventList.subList(firstIndex,firstIndex+pageSize);
+        return new PageImpl<Event>(eventList.subList(firstIndex, firstIndex + pageSize), PageRequest.of(page, pageSize), eventList.size());
     }
 
     @Override
     public Event getEvent(Long id) {
         return eventList.stream().filter(event -> event.getId().equals(id)).findFirst().orElse(null);
+    }
+
+    @Override
+    public Event save(Event event) {
+        event.setId(eventList.get(eventList.size() - 1).getId() + 1);
+        eventList.add(event);
+        return event;
     }
 }
